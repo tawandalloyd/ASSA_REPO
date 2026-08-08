@@ -1,0 +1,9 @@
+-- Table definitions
+DEFINE TABLE ASSA_DB.DCM_SCHEMA.SAMPLE_TABLE (
+    id NUMBER AUTOINCREMENT,
+    name VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
+    updated_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+)
+CHANGE_TRACKING = TRUE
+COMMENT = 'Sample table - replace with your actual tables';
