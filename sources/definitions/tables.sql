@@ -65,3 +65,23 @@ DEFINE TABLE {{db}}.WAREHOUSE.SAMPLE_FACT (
 )
 DATA_RETENTION_TIME_IN_DAYS = {{data_retention_days}}
 COMMENT = 'Sample warehouse fact table';
+
+DEFINE TABLE {{db}}.WAREHOUSE.FACTMEMBERS (
+    id NUMBER,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    created_at TIMESTAMP_NTZ,
+    updated_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+)
+DATA_RETENTION_TIME_IN_DAYS = {{data_retention_days}}
+COMMENT = 'Sample warehouse fact table';
+
+DEFINE TABLE {{db}}.WAREHOUSE.FACTEMPLOYERS (
+    id NUMBER,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    created_at TIMESTAMP_NTZ,
+    updated_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+)
+DATA_RETENTION_TIME_IN_DAYS = {{data_retention_days}}
+COMMENT = 'Sample warehouse fact table';
