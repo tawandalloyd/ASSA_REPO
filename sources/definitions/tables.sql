@@ -37,6 +37,24 @@ DEFINE TABLE {{db}}.STAGE.SAMPLE_STAGED (
 )
 COMMENT = 'Sample staged/cleansed table';
 
+DEFINE TABLE {{db}}.STAGE.STAGE_EMPLOYERS(
+    id NUMBER,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    created_at TIMESTAMP_NTZ,
+    staged_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+)
+COMMENT = 'Sample staged/cleansed table';
+
+DEFINE TABLE {{db}}.STAGE.STAGE_MEMBERS (
+    id NUMBER,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    created_at TIMESTAMP_NTZ,
+    staged_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+)
+COMMENT = 'Sample staged/cleansed table';
+
 -- WAREHOUSE layer: modeled/analytics tables
 DEFINE TABLE {{db}}.WAREHOUSE.SAMPLE_FACT (
     id NUMBER,
