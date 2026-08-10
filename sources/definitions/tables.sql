@@ -8,6 +8,16 @@ DEFINE TABLE {{db}}.EXTRACT.SAMPLE_RAW (
 CHANGE_TRACKING = TRUE
 COMMENT = 'Sample raw landing table';
 
+
+DEFINE TABLE {{db}}.EXTRACT.RAW_MEMBERS (
+    id NUMBER AUTOINCREMENT,
+    raw_data VARIANT,
+    source_system VARCHAR(100),
+    loaded_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+)
+CHANGE_TRACKING = TRUE
+COMMENT = 'Sample raw landing table';
+
 -- STAGE layer: cleansed/conformed tables
 DEFINE TABLE {{db}}.STAGE.SAMPLE_STAGED (
     id NUMBER,
