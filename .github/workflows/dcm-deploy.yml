@@ -23,6 +23,7 @@ jobs:
 
       - name: Configure Snowflake connection
         run: |
+          mkdir -p ~/.snowflake
           cat > ~/.snowflake/connections.toml << EOF
           [default]
           account = "${{ secrets.SNOWFLAKE_ACCOUNT }}"
@@ -53,6 +54,7 @@ jobs:
 
       - name: Configure Snowflake connection
         run: |
+          mkdir -p ~/.snowflake
           cat > ~/.snowflake/connections.toml << EOF
           [default]
           account = "${{ secrets.SNOWFLAKE_ACCOUNT }}"
@@ -83,6 +85,7 @@ jobs:
 
       - name: Configure Snowflake connection
         run: |
+          mkdir -p ~/.snowflake
           cat > ~/.snowflake/connections.toml << EOF
           [default]
           account = "${{ secrets.SNOWFLAKE_ACCOUNT }}"
