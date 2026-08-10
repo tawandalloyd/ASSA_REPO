@@ -14,7 +14,6 @@ jobs:
     strategy:
       matrix:
         target: [DEV, QA, PROD]
-    environment: prod
     steps:
       - uses: actions/checkout@v4
         with:
