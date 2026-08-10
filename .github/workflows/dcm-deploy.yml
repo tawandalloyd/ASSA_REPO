@@ -20,18 +20,15 @@ jobs:
         with:
           use-oidc: true
           cli-version: "3.20"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-authenticator: "PROGRAMMATIC_ACCESS_TOKEN"
 
       - name: DCM Plan - DEV
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm plan --target DEV -x
+        run: snow dcm plan --target DEV -c default
 
       - name: DCM Deploy - DEV
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm deploy --target DEV --alias "gh-${{ github.sha }}" -x
+        run: snow dcm deploy --target DEV --alias "gh-${{ github.sha }}" -c default
 
   deploy-qa:
     runs-on: ubuntu-latest
@@ -45,18 +42,15 @@ jobs:
         with:
           use-oidc: true
           cli-version: "3.20"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-authenticator: "PROGRAMMATIC_ACCESS_TOKEN"
 
       - name: DCM Plan - QA
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm plan --target QA -x
+        run: snow dcm plan --target QA -c default
 
       - name: DCM Deploy - QA
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm deploy --target QA --alias "gh-${{ github.sha }}" -x
+        run: snow dcm deploy --target QA --alias "gh-${{ github.sha }}" -c default
 
   deploy-prod:
     runs-on: ubuntu-latest
@@ -70,15 +64,12 @@ jobs:
         with:
           use-oidc: true
           cli-version: "3.20"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-authenticator: "PROGRAMMATIC_ACCESS_TOKEN"
 
       - name: DCM Plan - PROD
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm plan --target PROD -x
+        run: snow dcm plan --target PROD -c default
 
       - name: DCM Deploy - PROD
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm deploy --target PROD --alias "gh-${{ github.sha }}" -x
+        run: snow dcm deploy --target PROD --alias "gh-${{ github.sha }}" -c default

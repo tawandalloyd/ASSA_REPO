@@ -23,9 +23,9 @@ jobs:
         with:
           use-oidc: true
           cli-version: "3.20"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-authenticator: "PROGRAMMATIC_ACCESS_TOKEN"
 
       - name: DCM Plan - ${{ matrix.target }}
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER_PR }}
-        run: snow dcm plan --target ${{ matrix.target }} -x
+        run: snow dcm plan --target ${{ matrix.target }} -c default
