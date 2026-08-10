@@ -27,5 +27,5 @@ jobs:
       - name: DCM Plan - ${{ matrix.target }}
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER_PR }}
         run: snow dcm plan --target ${{ matrix.target }} -x
