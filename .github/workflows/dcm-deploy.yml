@@ -1,0 +1,78 @@
+name: DCM Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: snowflakedb/snowflake-actions@v0
+        with:
+          cli-version: "latest"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
+          connections-default-role-name: "ACCOUNTADMIN"
+          connections-default-warehouse-name: "COMPUTE_WH"
+          connections-default-authenticator: "SNOWFLAKE_JWT"
+
+      - name: DCM Plan - DEV
+        run: snow dcm plan --target DEV
+
+      - name: DCM Deploy - DEV
+        run: snow dcm deploy --target DEV --alias "gh-${{ github.sha }}"
+
+  deploy-qa:
+    runs-on: ubuntu-latest
+    needs: deploy-dev
+    environment: qa
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: snowflakedb/snowflake-actions@v0
+        with:
+          cli-version: "latest"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
+          connections-default-role-name: "ACCOUNTADMIN"
+          connections-default-warehouse-name: "COMPUTE_WH"
+          connections-default-authenticator: "SNOWFLAKE_JWT"
+
+      - name: DCM Plan - QA
+        run: snow dcm plan --target QA
+
+      - name: DCM Deploy - QA
+        run: snow dcm deploy --target QA --alias "gh-${{ github.sha }}"
+
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs: deploy-qa
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: snowflakedb/snowflake-actions@v0
+        with:
+          cli-version: "latest"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
+          connections-default-role-name: "ACCOUNTADMIN"
+          connections-default-warehouse-name: "COMPUTE_WH"
+          connections-default-authenticator: "SNOWFLAKE_JWT"
+
+      - name: DCM Plan - PROD
+        run: snow dcm plan --target PROD
+
+      - name: DCM Deploy - PROD
+        run: snow dcm deploy --target PROD --alias "gh-${{ github.sha }}"

@@ -1,8 +1,16 @@
--- Warehouse definitions
-DEFINE WAREHOUSE ASSA_DB.DCM_SCHEMA.ASSA_WH{{env_suffix}}
+-- Database per environment
+DEFINE DATABASE {{db}};
+
+-- Functional schemas
+DEFINE SCHEMA {{db}}.EXTRACT;
+DEFINE SCHEMA {{db}}.STAGE;
+DEFINE SCHEMA {{db}}.WAREHOUSE;
+
+-- Compute
+DEFINE WAREHOUSE ASSA_WH_{{env}}
 WITH
   WAREHOUSE_SIZE = '{{wh_size}}'
   AUTO_SUSPEND = 60
   AUTO_RESUME = TRUE
   INITIALLY_SUSPENDED = TRUE
-  COMMENT = 'Main warehouse for ASSA project';
+  COMMENT = '{{env}} warehouse for ASSA project';

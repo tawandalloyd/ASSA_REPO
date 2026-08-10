@@ -22,22 +22,22 @@ targets:
 templating:
   defaults:
     env: 'DEV'
-    env_suffix: '_DEV'
+    db: 'ASSA_DEV'
     wh_size: 'XSMALL'
     data_retention_days: 1
   configurations:
     DEV:
       env: 'DEV'
-      env_suffix: '_DEV'
+      db: 'ASSA_DEV'
       wh_size: 'XSMALL'
       data_retention_days: 1
     QA:
       env: 'QA'
-      env_suffix: '_QA'
+      db: 'ASSA_QA'
       wh_size: 'SMALL'
       data_retention_days: 7
     PROD:
       env: 'PROD'
-      env_suffix: ''
+      db: 'ASSA_PROD'
       wh_size: 'LARGE'
       data_retention_days: 90

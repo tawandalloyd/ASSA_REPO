@@ -1,0 +1,32 @@
+name: DCM Plan
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [DEV, QA, PROD]
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: snowflakedb/snowflake-actions@v0
+        with:
+          cli-version: "latest"
+          default-connection-name: "default"
+          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
+          connections-default-role-name: "ACCOUNTADMIN"
+          connections-default-warehouse-name: "COMPUTE_WH"
+          connections-default-authenticator: "SNOWFLAKE_JWT"
+
+      - name: DCM Plan - ${{ matrix.target }}
+        run: snow dcm plan --target ${{ matrix.target }}
