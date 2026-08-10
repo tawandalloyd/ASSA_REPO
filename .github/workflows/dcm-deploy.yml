@@ -32,6 +32,7 @@ jobs:
           role = "ACCOUNTADMIN"
           warehouse = "COMPUTE_WH"
           EOF
+          chmod 0600 ~/.snowflake/connections.toml
 
       - name: DCM Plan - DEV
         run: snow dcm plan --target DEV -c default
@@ -63,6 +64,7 @@ jobs:
           role = "ACCOUNTADMIN"
           warehouse = "COMPUTE_WH"
           EOF
+          chmod 0600 ~/.snowflake/connections.toml
 
       - name: DCM Plan - QA
         run: snow dcm plan --target QA -c default
@@ -94,6 +96,7 @@ jobs:
           role = "ACCOUNTADMIN"
           warehouse = "COMPUTE_WH"
           EOF
+          chmod 0600 ~/.snowflake/connections.toml
 
       - name: DCM Plan - PROD
         run: snow dcm plan --target PROD -c default

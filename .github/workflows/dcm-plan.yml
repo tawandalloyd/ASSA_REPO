@@ -35,6 +35,7 @@ jobs:
           role = "ACCOUNTADMIN"
           warehouse = "COMPUTE_WH"
           EOF
+          chmod 0600 ~/.snowflake/connections.toml
 
       - name: DCM Plan - ${{ matrix.target }}
         run: snow dcm plan --target ${{ matrix.target }} -c default
