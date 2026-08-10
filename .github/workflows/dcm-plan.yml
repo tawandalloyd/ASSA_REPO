@@ -24,8 +24,17 @@ jobs:
           use-oidc: true
           cli-version: "3.20"
 
+      - name: Configure Snowflake connection
+        run: |
+          mkdir -p ~/.snowflake
+          cat > ~/.snowflake/connections.toml << EOF
+          [default]
+          account = "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+          authenticator = "WORKLOAD_IDENTITY"
+          role = "ACCOUNTADMIN"
+          warehouse = "COMPUTE_WH"
+          EOF
+          chmod 0600 ~/.snowflake/connections.toml
+
       - name: DCM Plan - ${{ matrix.target }}
-        env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-        run: snow dcm plan --target ${{ matrix.target }} -x
+        run: snow dcm plan --target ${{ matrix.target }} -c default
