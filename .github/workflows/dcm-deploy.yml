@@ -14,22 +14,25 @@ jobs:
     environment: dev
     steps:
       - uses: actions/checkout@v4
-
-      - uses: snowflakedb/snowflake-actions@v0
         with:
-          cli-version: "latest"
-          default-connection-name: "default"
-          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
-          connections-default-role-name: "ACCOUNTADMIN"
-          connections-default-warehouse-name: "COMPUTE_WH"
-          connections-default-authenticator: "SNOWFLAKE_JWT"
+          persist-credentials: false
+
+      - uses: snowflakedb/snowflake-actions@v3
+        with:
+          use-oidc: true
+          cli-version: "3.20"
 
       - name: DCM Plan - DEV
-        run: snow dcm plan --target DEV
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+        run: snow dcm plan --target DEV -x
 
       - name: DCM Deploy - DEV
-        run: snow dcm deploy --target DEV --alias "gh-${{ github.sha }}"
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+        run: snow dcm deploy --target DEV --alias "gh-${{ github.sha }}" -x
 
   deploy-qa:
     runs-on: ubuntu-latest
@@ -37,22 +40,25 @@ jobs:
     environment: qa
     steps:
       - uses: actions/checkout@v4
-
-      - uses: snowflakedb/snowflake-actions@v0
         with:
-          cli-version: "latest"
-          default-connection-name: "default"
-          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
-          connections-default-role-name: "ACCOUNTADMIN"
-          connections-default-warehouse-name: "COMPUTE_WH"
-          connections-default-authenticator: "SNOWFLAKE_JWT"
+          persist-credentials: false
+
+      - uses: snowflakedb/snowflake-actions@v3
+        with:
+          use-oidc: true
+          cli-version: "3.20"
 
       - name: DCM Plan - QA
-        run: snow dcm plan --target QA
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+        run: snow dcm plan --target QA -x
 
       - name: DCM Deploy - QA
-        run: snow dcm deploy --target QA --alias "gh-${{ github.sha }}"
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+        run: snow dcm deploy --target QA --alias "gh-${{ github.sha }}" -x
 
   deploy-prod:
     runs-on: ubuntu-latest
@@ -60,19 +66,22 @@ jobs:
     environment: prod
     steps:
       - uses: actions/checkout@v4
-
-      - uses: snowflakedb/snowflake-actions@v0
         with:
-          cli-version: "latest"
-          default-connection-name: "default"
-          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          connections-default-user-name: ${{ secrets.SNOWFLAKE_USER }}
-          connections-default-role-name: "ACCOUNTADMIN"
-          connections-default-warehouse-name: "COMPUTE_WH"
-          connections-default-authenticator: "SNOWFLAKE_JWT"
+          persist-credentials: false
+
+      - uses: snowflakedb/snowflake-actions@v3
+        with:
+          use-oidc: true
+          cli-version: "3.20"
 
       - name: DCM Plan - PROD
-        run: snow dcm plan --target PROD
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+        run: snow dcm plan --target PROD -x
 
       - name: DCM Deploy - PROD
-        run: snow dcm deploy --target PROD --alias "gh-${{ github.sha }}"
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+        run: snow dcm deploy --target PROD --alias "gh-${{ github.sha }}" -x
