@@ -23,9 +23,17 @@ jobs:
         with:
           use-oidc: true
           cli-version: "3.20"
-          default-connection-name: "default"
-          connections-default-account-name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          connections-default-authenticator: "PROGRAMMATIC_ACCESS_TOKEN"
+
+      - name: Configure Snowflake connection
+        run: |
+          cat > ~/.snowflake/connections.toml << EOF
+          [default]
+          account = "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+          authenticator = "PROGRAMMATIC_ACCESS_TOKEN"
+          token = "${SNOWFLAKE_TOKEN}"
+          role = "ACCOUNTADMIN"
+          warehouse = "COMPUTE_WH"
+          EOF
 
       - name: DCM Plan - ${{ matrix.target }}
         run: snow dcm plan --target ${{ matrix.target }} -c default
