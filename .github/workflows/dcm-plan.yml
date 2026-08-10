@@ -30,8 +30,7 @@ jobs:
           cat > ~/.snowflake/connections.toml << EOF
           [default]
           account = "${{ secrets.SNOWFLAKE_ACCOUNT }}"
-          authenticator = "PROGRAMMATIC_ACCESS_TOKEN"
-          token = "${SNOWFLAKE_TOKEN}"
+          authenticator = "WORKLOAD_IDENTITY"
           role = "ACCOUNTADMIN"
           warehouse = "COMPUTE_WH"
           EOF
